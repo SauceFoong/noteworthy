@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 2px; /* Muji style uses sharper, more functional corners */
+  --background: oklch(0.99 0.005 60); /* Soft off-white/cream */
+  --foreground: oklch(0.25 0.01 60); /* Dark warm gray */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.25 0.01 60);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.25 0.01 60);
+  --primary: oklch(0.45 0.15 25); /* Muji Brick Red */
+  --primary-foreground: oklch(0.99 0.005 60);
+  --secondary: oklch(0.95 0.01 60);
+  --secondary-foreground: oklch(0.25 0.01 60);
+  --muted: oklch(0.95 0.01 60);
+  --muted-foreground: oklch(0.5 0.01 60);
+  --accent: oklch(0.92 0.01 60);
+  --accent-foreground: oklch(0.25 0.01 60);
+  --destructive: oklch(0.55 0.15 25);
+  --border: oklch(0.9 0.01 60);
+  --input: oklch(0.9 0.01 60);
+  --ring: oklch(0.45 0.15 25);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased tracking-tight;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-medium tracking-tighter;
+  }
+}
+
+.muji-card {
+  @apply bg-white border border-border transition-all duration-300;
+}
+
+.muji-card:hover {
+  @apply border-muted-foreground/30 shadow-sm;
+}
+
+.muji-container {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Line clamp utility */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Subtle image loading placeholder */
+.img-placeholder {
+  background: linear-gradient(135deg, #f5f3f0 0%, #ebe8e4 100%);
+}
